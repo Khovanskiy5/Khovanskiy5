@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 README_PATH = ROOT / "README.md"
-TERMINAL_PATH = ROOT / "assets" / "terminal.svg"
+ASSETS_PATH = ROOT / "assets"
 
 FEED_URL = "https://khovanskiy.ru/feed.xml"
 ATOM = {"atom": "http://www.w3.org/2005/Atom"}
@@ -27,18 +27,35 @@ NOTES_END = "<!-- notes:end -->"
 # Начало карьеры — тот же отсчёт, что в строке статуса сайта
 CAREER_START = date(2011, 10, 1)
 
-# Цвета строки статуса сайта
-COLORS = {
-    "window": "#121419",
-    "bar": "#0b0c0f",
-    "border": "#2a2e37",
-    "text": "#e9ebef",
-    "muted": "#98a0ad",
-    "host": "#c9ccd2",
-    "arrow": "#5fd38d",
-    "path": "#8fb8ff",
-    "sign": "#ff6a5c",
-    "link": "#74aefc",
+# Цвета из токенов сайта: тёмная тема и светлая. В светлой, как на сайте, полоса сверху тёмная,
+# а «лист» под ней светлый
+THEMES = {
+    "dark": {
+        "window": "#121419",
+        "bar": "#0b0c0f",
+        "border": "#2a2e37",
+        "title": "#98a0ad",
+        "text": "#e9ebef",
+        "muted": "#98a0ad",
+        "host": "#c9ccd2",
+        "arrow": "#5fd38d",
+        "path": "#8fb8ff",
+        "sign": "#ff6a5c",
+        "link": "#74aefc",
+    },
+    "light": {
+        "window": "#ffffff",
+        "bar": "#1b1e24",
+        "border": "#d0d7de",
+        "title": "#c9ccd2",
+        "text": "#121418",
+        "muted": "#5f6672",
+        "host": "#5f6672",
+        "arrow": "#007e45",
+        "path": "#0b5fc4",
+        "sign": "#e3241c",
+        "link": "#0b5fc4",
+    },
 }
 
 
@@ -47,9 +64,8 @@ def uptime_days(today: date) -> int:
     return (today - CAREER_START).days
 
 
-def prompt(command: str) -> str:
+def prompt(command: str, c: dict[str, str]) -> str:
     """Строка приглашения как в шапке сайта: ➜ khovanskiy@ru:~$ команда."""
-    c = COLORS
     return (
         f'<tspan fill="{c["arrow"]}">➜</tspan> '
         f'<tspan fill="{c["text"]}" font-weight="700">khovanskiy</tspan>'
@@ -64,18 +80,18 @@ def output(text: str, color: str) -> str:
     return f'<tspan fill="{color}">{escape(text)}</tspan>'
 
 
-def render_terminal(today: date) -> str:
+def render_terminal(today: date, theme: str) -> str:
     """Собирает SVG окна терминала; строки появляются по очереди, курсор мигает."""
-    c = COLORS
+    c = THEMES[theme]
     days = uptime_days(today)
     lines = [
-        prompt("whoami"),
+        prompt("whoami", c),
         output("Александр Хованский · технический директор · Москва", c["text"]),
-        prompt("cat motto.txt"),
+        prompt("cat motto.txt", c),
         output("Делаю так, чтобы большие системы не падали", c["link"]),
-        prompt("uptime"),
+        prompt("uptime", c),
         output(f"up {days} days · простой госсервисов: 3500 → 73 минуты в год", c["muted"]),
-        prompt("") + '<tspan class="cursor">█</tspan>',
+        prompt("", c) + '<tspan class="cursor">█</tspan>',
     ]
     width, line_height, top, left = 720, 30, 84, 28
     height = top + line_height * (len(lines) - 1) + 40
@@ -107,7 +123,7 @@ def render_terminal(today: date) -> str:
   <circle cx="24" cy="20.5" r="6" fill="#ff5f57"/>
   <circle cx="44" cy="20.5" r="6" fill="#febc2e"/>
   <circle cx="64" cy="20.5" r="6" fill="#28c840"/>
-  <text x="{width / 2}" y="25.5" text-anchor="middle" fill="{c["muted"]}" font-size="13">khovanskiy@ru: ~</text>
+  <text x="{width / 2}" y="25.5" text-anchor="middle" fill="{c["title"]}" font-size="13">khovanskiy@ru: ~</text>
   {chr(10).join("  " + row for row in rows).lstrip()}
 </svg>
 """
@@ -146,7 +162,9 @@ def replace_notes(readme: str, notes_markdown: str) -> str:
 
 def main() -> None:
     today = datetime.now(timezone.utc).date()
-    TERMINAL_PATH.write_text(render_terminal(today), encoding="utf-8")
+    ASSETS_PATH.mkdir(exist_ok=True)
+    for theme in THEMES:
+        (ASSETS_PATH / f"terminal-{theme}.svg").write_text(render_terminal(today, theme), encoding="utf-8")
 
     notes = fetch_notes(NOTES_LIMIT)
     if notes is not None:
