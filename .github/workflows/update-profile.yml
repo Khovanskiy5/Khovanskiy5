@@ -1,0 +1,35 @@
+name: Обновить профиль
+
+on:
+  schedule:
+    # Каждый день в 06:00 по Москве
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Шапка и свежие заметки
+        run: python3 scripts/update_profile.py
+
+      - name: Закоммитить, если что-то поменялось
+        run: |
+          if git diff --quiet; then
+            echo "Изменений нет"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Профиль: uptime и свежие заметки"
+          git push
