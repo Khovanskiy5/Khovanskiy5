@@ -22,6 +22,6 @@
   <text class="line" x="28" y="144" style="animation-delay:0.95s"><tspan fill="#007e45">➜</tspan> <tspan fill="#121418" font-weight="700">khovanskiy</tspan><tspan fill="#5f6672">@ru</tspan><tspan fill="#0b5fc4">:~</tspan><tspan fill="#e3241c">$</tspan> <tspan fill="#121418">cat motto.txt</tspan></text>
   <text class="line" x="28" y="174" style="animation-delay:1.30s"><tspan fill="#0b5fc4">Делаю так, чтобы большие системы не падали</tspan></text>
   <text class="line" x="28" y="204" style="animation-delay:1.65s"><tspan fill="#007e45">➜</tspan> <tspan fill="#121418" font-weight="700">khovanskiy</tspan><tspan fill="#5f6672">@ru</tspan><tspan fill="#0b5fc4">:~</tspan><tspan fill="#e3241c">$</tspan> <tspan fill="#121418">uptime</tspan></text>
-  <text class="line" x="28" y="234" style="animation-delay:2.00s"><tspan fill="#5f6672">up 5549 days · простой госсервисов: 3500 → 73 минуты в год</tspan></text>
+  <text class="line" x="28" y="234" style="animation-delay:2.00s"><tspan fill="#5f6672">up 5550 days · простой госсервисов: 3500 → 73 минуты в год</tspan></text>
   <text class="line" x="28" y="264" style="animation-delay:2.35s"><tspan fill="#007e45">➜</tspan> <tspan fill="#121418" font-weight="700">khovanskiy</tspan><tspan fill="#5f6672">@ru</tspan><tspan fill="#0b5fc4">:~</tspan><tspan fill="#e3241c">$</tspan> <tspan fill="#121418"></tspan><tspan class="cursor">█</tspan></text>
 </svg>
