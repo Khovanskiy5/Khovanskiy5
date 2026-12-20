@@ -17,11 +17,11 @@
 ### `$ tail ~/notes` — свежие заметки
 
 <!-- notes:start -->
+- [Функциональные требования: как писать, чтобы не спорить на приёмке](https://khovanskiy.ru/notes/functional-requirements/) · 19.12.2026
+- [Шардирование базы данных: когда нужно и что сделать раньше](https://khovanskiy.ru/notes/sharding/) · 19.12.2026
 - [Деплой в пятницу: можно ли и почему запрет — костыль](https://khovanskiy.ru/notes/friday-deploy-freeze/) · 08.12.2026
 - [Пирамида тестирования: пропорции, критика и контрактные тесты](https://khovanskiy.ru/notes/test-pyramid/) · 07.12.2026
 - [Логирование: что писать в логи и чего не писать никогда](https://khovanskiy.ru/notes/logging/) · 03.12.2026
-- [Регрессионное тестирование: что автоматизировать и что проверять по рискам](https://khovanskiy.ru/notes/regression-testing/) · 30.11.2026
-- [User story: как писать истории, которые можно сделать и проверить](https://khovanskiy.ru/notes/user-story/) · 26.11.2026
 <!-- notes:end -->
 
 [Все заметки по темам →](https://khovanskiy.ru/notes/)
